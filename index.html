@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ARSNOVA — The System for Essential Control</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --obsidian: #050505;
+      --surface: #0a0a0a;
+      --bone: #f5f5f0;
+      --grey: #8a8a8a;
+      --cyan: #00e5ff;
+      --border: rgba(245, 245, 240, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--obsidian);
+      color: var(--bone);
+      font-family: 'Inter', sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 40px; }
+
+    nav {
+      padding: 40px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 18px;
+      letter-spacing: 0.2em;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .nav-link {
+      font-size: 12px;
+      color: var(--grey);
+      text-decoration: none;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      padding: 120px 0 160px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(48px, 8vw, 92px);
+      line-height: 1.1;
+      margin-bottom: 40px;
+    }
+
+    .hero h1 span { font-style: italic; color: var(--cyan); }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--grey);
+      max-width: 500px;
+      margin: 0 auto 60px;
+      font-weight: 300;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .email-field {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 20px 30px;
+      width: 100%;
+      max-width: 400px;
+      color: var(--bone);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .email-field:focus { border-color: var(--cyan); }
+
+    .btn-primary {
+      background: var(--bone);
+      color: var(--obsidian);
+      border: none;
+      padding: 20px 40px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: opacity 0.3s;
+    }
+
+    .btn-primary:hover { opacity: 0.9; }
+
+    .comparison {
+      padding: 100px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .comp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .comp-box {
+      padding: 60px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .comp-box.premium { border-color: rgba(0, 229, 255, 0.2); }
+
+    .comp-label {
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      color: var(--grey);
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      display: block;
+    }
+
+    .comp-box h3 { font-size: 32px; margin-bottom: 20px; }
+
+    .comp-list { list-style: none; color: var(--grey); font-size: 14px; }
+    .comp-list li { margin-bottom: 12px; }
+
+    .poll-section {
+      padding: 100px 0;
+      text-align: center;
+      background: #080808;
+    }
+
+    .poll-title { margin-bottom: 40px; font-size: 24px; }
+
+    .poll-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .poll-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--bone);
+      padding: 20px;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .poll-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    .founder-tier {
+      padding: 120px 0;
+      text-align: center;
+    }
+
+    .founder-card {
+      border: 1px solid var(--cyan);
+      padding: 80px 40px;
+      max-width: 600px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .slot-counter {
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--cyan);
+      color: var(--obsidian);
+      padding: 5px 15px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    footer {
+      padding: 80px 0 40px;
+      text-align: center;
+      color: var(--grey);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+    }
+
+    @media (max-width: 768px) {
+      .comp-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <div class="logo">ARSNOVA</div>
+      <a href="#founder" class="nav-link">Founding Pass</a>
+    </nav>
+
+    <section class="hero">
+      <h1>The first win of the day, <span>before the world wakes up.</span></h1>
+      <p>ARSNOVA is a calm, intelligent decision engine that strips away the noise and hands you back your clarity.</p>
+      
+      <div class="cta-group">
+        <input type="email" class="email-field" placeholder="Enter your email for the waitlist">
+        <button class="btn-primary" onclick="alert('Access Requested')">Request Entry</button>
+      </div>
+    </section>
+
+    <section class="comparison">
+      <div class="comp-grid">
+        <div class="comp-box">
+          <span class="comp-label">The Old Way</span>
+          <h3>Noise</h3>
+          <ul class="comp-list">
+            <li>40 overlapping notifications</li>
+            <li>Constant streak shaming</li>
+            <li>Task list paralysis</li>
+            <li>Data-heavy clutter</li>
+          </ul>
+        </div>
+        <div class="comp-box premium">
+          <span class="comp-label">The ARSNOVA Way</span>
+          <h3>Clarity</h3>
+          <ul class="comp-list">
+            <li>3 Priority tasks. That is it.</li>
+            <li>Intelligent Golden Hour prediction</li>
+            <li>Morning Flow gentle check-in</li>
+            <li>Zen-state Noise Cancel mode</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="poll-section">
+      <h2 class="poll-title">Which capability would change your day most?</h2>
+      <div class="poll-grid">
+        <button class="poll-btn" onclick="this.style.color='#00e5ff'">🔒 Brutality Mode</button>
+        <button class="poll-btn" onclick="this.style.color='#00e5ff'">📈 Momentum Meter</button>
+        <button class="poll-btn" onclick="this.style.color='#00e5ff'">🧠 AI Friction Detector</button>
+        <button class="poll-btn" onclick="this.style.color='#00e5ff'">🕶️ Private Flow</button>
+      </div>
+    </section>
+
+    <section id="founder" class="founder-tier">
+      <div class="founder-card">
+        <div class="slot-counter">72 / 100 SLOTS REMAINING</div>
+        <span class="comp-label">Founding Member Pass</span>
+        <h3>One-time entry. $30.</h3>
+        <p style="font-size: 14px; margin-top: 20px; color: var(--grey);">Lifetime premium status. Founder badge. Early voting rights on the next Rooms to be built.</p>
+      </div>
+    </section>
+
+    <footer>
+      ARSNOVA INTL © 2026<br>
+      CALM. INTELLIGENT. PRIVATE.
+    </footer>
+  </div>
+</body>
+</html>
